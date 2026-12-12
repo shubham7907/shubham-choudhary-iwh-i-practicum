@@ -68,13 +68,13 @@ app.post('/update', async (req, res) => {
 });
 */
 app.get('/', async (req, res) => {
-    const contacts = 'https://api.hubapi.com/crm/v3/objects/2-74721344?properties=name,age,species';
+    const pets = 'https://api.hubapi.com/crm/v3/objects/2-74721344?properties=name,age,species';
     const headers = {
         Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
         'Content-Type': 'application/json'
     }
     try {
-        const resp = await axios.get(contacts, { headers });
+        const resp = await axios.get(pets, { headers });
         const data = resp.data.results;
         res.render('homepage', { title: 'Pets | HubSpot APIs', data });      
     } catch (error) {
@@ -82,5 +82,12 @@ app.get('/', async (req, res) => {
     }
 });
 
+app.get('/update-cobj', async (req, res) => {
+    try {
+        res.render('updates', { title: 'Update Custom Object Form | Integrating With HubSpot I Practicum'});      
+    } catch (error) {
+        console.error(error);
+    }
+});
 // * Localhost
 app.listen(3000, () => console.log('Listening on http://localhost:3000'));

@@ -1,0 +1,21 @@
+doctype html
+html 
+    head 
+        title= `${title}`
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet", href="/css/style.css")
+    body    
+        h1 Add a Pet
+        a(href="/") View All Pets
+        .form-wrapper
+            form(action="/update-cobj" method="POST")
+                label(for="name") Name:
+                input(type="text" name="name" required)
+                br
+                label(for="age") Age:
+                input(type="number" name="age" required)
+                br
+                label(for="species") Species:
+                input(type="text" name="species" required)
+                br
+                button(type="submit") Submit
