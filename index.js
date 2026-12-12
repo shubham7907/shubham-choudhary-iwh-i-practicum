@@ -42,6 +42,7 @@ app.get('/contacts', async (req, res) => {
     }
 });
 
+
 * * App.post sample
 app.post('/update', async (req, res) => {
     const update = {
@@ -66,8 +67,20 @@ app.post('/update', async (req, res) => {
 
 });
 */
-
-console.log('Token loaded:', !!PRIVATE_APP_ACCESS);
+app.get('/', async (req, res) => {
+    const contacts = 'https://api.hubapi.com/crm/v3/objects/2-74721344?properties=name,age,species';
+    const headers = {
+        Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
+        'Content-Type': 'application/json'
+    }
+    try {
+        const resp = await axios.get(contacts, { headers });
+        const data = resp.data.results;
+        res.render('homepage', { title: 'Pets | HubSpot APIs', data });      
+    } catch (error) {
+        console.error(error);
+    }
+});
 
 // * Localhost
 app.listen(3000, () => console.log('Listening on http://localhost:3000'));
